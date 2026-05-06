@@ -17,6 +17,7 @@ pub struct Config {
 pub struct ModelConfig {
     pub models_dir: PathBuf,
     pub default_model: String,
+    pub default_model_url: String,
     pub llama_cli_path: PathBuf,
 }
 

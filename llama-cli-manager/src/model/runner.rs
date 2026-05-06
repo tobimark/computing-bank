@@ -2,7 +2,6 @@ use crate::config::Config;
 use std::sync::atomic::{AtomicU32, Ordering};
 use tokio::process::Command;
 use tokio::sync::Mutex;
-use tokio::time::Duration;
 
 pub struct ModelRunner {
     config: Config,

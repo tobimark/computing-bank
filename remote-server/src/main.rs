@@ -55,7 +55,7 @@ impl LlamaService for LlamaServer {
         let mut tasks = self.tasks.lock().await;
         if let Some(task) = tasks.iter_mut().find(|t| t.id == answer.id) {
             task.status = "completed";
-            tracing::info!("Task {} completed", task.id);
+            tracing::info!("Task {} completed with response: {}", task.id, answer.content);
         }
         Ok(Response::new(Empty {}))
     }

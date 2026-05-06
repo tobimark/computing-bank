@@ -59,7 +59,7 @@ impl LlamaService for LlamaServer {
 
     async fn submit_answer(
         &self,
-        request: Request<Answer>,
+        _request: Request<Answer>,
     ) -> Result<Response<Empty>, Status> {
         Err(Status::unimplemented("submit_answer is not implemented on this server"))
     }

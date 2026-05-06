@@ -1,6 +1,7 @@
 [model]
 models_dir = ".\\models"
 default_model = "Qwen3-0.6B-Q8_0.gguf"
+default_model_url = "https://www.modelscope.cn/models/Qwen/Qwen3-0.6B-GGUF/resolve/master/Qwen3-0.6B-Q8_0.gguf"
 llama_cli_path = ".\\llama-b9037-bin-win-cpu-x64\\llama-cli.exe"
 
 [grpc]
@@ -8,7 +9,7 @@ host = "127.0.0.1"
 port = 38427
 
 [remote_grpc]
-address = "localhost:50051"
+address = "localhost:50052"
 poll_interval_ms = 1000
 
 [model_params]
