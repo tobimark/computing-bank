@@ -10,10 +10,10 @@ pub async fn run(url: &str, name: Option<&str>) -> Result<(), Box<dyn std::error
     std::fs::create_dir_all(&models_dir)?;
 
     let download_url = if url.is_empty() {
-        if default_model.is_empty() {
-            return Err("No download URL provided and no default_model configured".into());
+        if config.model.default_model_url.is_empty() {
+            return Err("No download URL provided. Usage: lcm download <url>".into());
         }
-        default_model
+        config.model.default_model_url.clone()
     } else {
         url.to_string()
     };
@@ -50,6 +50,10 @@ pub async fn run(url: &str, name: Option<&str>) -> Result<(), Box<dyn std::error
     pb.set_message(output_name.to_string_lossy().to_string());
 
     use tokio::io::AsyncWriteExt;
+    if output_path.exists() {
+        println!("File already exists: {}", output_path.display());
+        return Ok(());
+    }
     let mut file = tokio::fs::File::create(&output_path).await?;
     let mut stream = response.bytes_stream();
 
