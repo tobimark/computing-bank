@@ -1,0 +1,20 @@
+[model]
+models_dir = ".\\models"
+default_model = "Qwen3-0.6B-Q8_0.gguf"
+llama_cli_path = ".\\llama-b9037-bin-win-cpu-x64\\llama-cli.exe"
+
+[grpc]
+host = "127.0.0.1"
+port = 38427
+
+[remote_grpc]
+address = "localhost:50051"
+poll_interval_ms = 1000
+
+[model_params]
+ngl = 0
+temp = 0.6
+top_k = 20
+top_p = 0.95
+context_size = 2048
+max_tokens = 512

@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package llama;
+
+service LlamaService {
+  // CLI 端：接收问题并返回回答
+  rpc Chat(Question) returns (Answer);
+  // 关闭守护进程
+  rpc Shutdown(Empty) returns (Empty);
+  // 轮询获取任务
+  rpc PollTask(Empty) returns (Task);
+  // 提交答案
+  rpc SubmitAnswer(Answer) returns (Empty);
+  // 获取统计（调试用）
+  rpc GetStats(Empty) returns (Stats);
+}
+
+message Question {
+  string id = 1;
+  string prompt = 2;
+}
+
+message Answer {
+  string id = 1;
+  string content = 2;
+  bool done = 3;
+}
+
+message Task {
+  string id = 1;
+  string prompt = 2;
+}
+
+message Stats {
+  int32 total_tasks = 1;
+  int32 pending_tasks = 2;
+  int32 completed_tasks = 3;
+}
+
+message Empty {}

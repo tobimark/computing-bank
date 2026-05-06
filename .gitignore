@@ -1,0 +1,4 @@
+*.docx
+llama-cli-manager/target/
+remote-server/target/
+nul
