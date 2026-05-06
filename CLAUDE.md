@@ -32,25 +32,31 @@ cd D:/workspace/computing-bank/llama-cli-manager
 cargo test
 ```
 
+## 分支说明
+
+- `master` - 主分支，稳定版本
+- `dev` - 开发分支，包含新功能
+
 ## 架构说明
 
 ### llama-cli-manager 核心组件
 
 ```
 main.rs           # CLI 入口，命令解析 (download/start/stop/delete/switch/list/infer)
-├── config.rs    # 配置加载 (config.toml)
-├── state.rs     # 全局状态管理 (PID 文件)
-├── daemon.rs    # 守护进程模式
-├── commands/    # 各命令实现
-│   ├── start.rs  # 启动模型 + gRPC server
-│   ├── infer.rs  # 直接调用推理
+├── config.rs     # 配置加载 (config.toml)
+├── state.rs      # 全局状态管理 (PID 文件)
+├── daemon.rs     # 守护进程模式
+├── commands/     # 各命令实现
+│   ├── download.rs # 下载模型
+│   ├── start.rs   # 启动模型 + gRPC server
+│   ├── infer.rs   # 直接调用推理
 │   └── ...
 ├── model/
 │   └── runner.rs # llama-cli 子进程管理、推理
 └── grpc/
-    ├── server.rs  # gRPC server (接收 chat 请求，调用 ModelRunner)
-    ├── client.rs  # 本地 gRPC 客户端 (用于测试)
-    └── remote_client.rs # 远程轮询客户端 (未完成)
+    ├── server.rs       # gRPC server (接收 chat 请求，调用 ModelRunner)
+    ├── client.rs       # 本地 gRPC 客户端 (用于测试)
+    └── remote_client.rs # 远程轮询客户端
 ```
 
 ### 通信协议 (llama.proto)
@@ -89,16 +95,20 @@ service LlamaService {
 [model]
 models_dir = "./models"
 default_model = "Qwen3-0.6B-Q8_0.gguf"
-llama_cli_path = "./llama-cli.exe"
+default_model_url = "https://www.modelscope.cn/models/Qwen/Qwen3-0.6B-GGUF/file/view/master/Qwen3-0.6B-Q8_0.gguf"
+llama_cli_path = "./llama-b9037-bin-win-cpu-x64/llama-cli.exe"
 
 [grpc]
-host = "0.0.0.0"
-port = 50051
+host = "127.0.0.1"
+port = 38427
 
 [model_params]
-ngl = 99
+ngl = 0
 temp = 0.6
-# ...
+top_k = 20
+top_p = 0.95
+context_size = 2048
+max_tokens = 512
 
 [remote_grpc]
 address = "localhost:50052"
