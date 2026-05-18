@@ -2,3 +2,35 @@
 llama-cli-manager/target/
 remote-server/target/
 nul
+
+# Rust build output
+target/
+
+# Large binary archives (downloaded separately)
+*.zip
+
+# Model files (downloaded separately)
+models/
+*.gguf
+
+# llama.cpp binaries
+llama-b9037-bin-*/
+
+# protoc compiler (downloaded separately)
+protoc-*/
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Project specific
+CLAUDE.md
+
+# Logs
+*.log
